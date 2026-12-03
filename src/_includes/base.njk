@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.name }}{% else %}{{ title }} — {{ site.name }}{% endif %}</title>
+  {% if page.url == "/" %}
+  <meta name="description" content="{{ site.description }}">
+  {% elif description %}
+  <meta name="description" content="{{ description }}">
+  {% endif %}
+  <link rel="icon" href="/assets/images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.jpg" width="100" height="80" alt="">
+        <span class="brand-text">
+          <span class="brand-name">{{ site.name }}</span>
+          <span class="brand-tagline">{{ site.tagline }}</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <ul>
+          {% for route in routes %}
+          <li>
+            <a href="{{ route.path }}"{% if page.url == route.path %} aria-current="page"{% endif %}>{{ route.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>{{ site.location }}</p>
+      <p><a href="{{ site.memberUrl }}" target="_blank" rel="noopener">Member, {{ site.memberName }}</a></p>
+      <p><small>© Copyright 2026 {{ site.name }}. All rights reserved.</small></p>
+    </div>
+  </footer>
+</body>
+</html>

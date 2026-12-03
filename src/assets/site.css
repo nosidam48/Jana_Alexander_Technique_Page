@@ -1,0 +1,535 @@
+:root {
+  color-scheme: light;
+  --ink: #221e1a;
+  --muted: #3e3934;
+  --paper: #f6f3ee;
+  --header: #fbfaf7;
+  --line: #ddd6cb;
+  --green: #14382b;
+  --focus: #0b57d0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.4rem 0.7rem;
+  z-index: 1;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(46rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 1.25rem 0 0.75rem;
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 4.5rem;
+  height: auto;
+  flex: none;
+}
+
+.brand-name {
+  display: block;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.brand-tagline {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.nav {
+  margin-top: 0.9rem;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  color: var(--green);
+  white-space: nowrap;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:focus-visible,
+.skip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main {
+  padding: 1.75rem 0 3rem;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.page-title h1 {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.abmp-seal {
+  flex: none;
+  line-height: 0;
+}
+
+.abmp-seal img {
+  width: calc(91px * 0.9);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.welcome {
+  margin: 0;
+  flex: none;
+  text-align: center;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: normal;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  color: var(--green);
+}
+
+.welcome span {
+  display: block;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: 183px minmax(0, 1fr);
+  gap: 1.25rem 1.75rem;
+  align-items: center;
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.lesson img {
+  width: 183px;
+  height: auto;
+  display: block;
+}
+
+.lesson blockquote {
+  margin: 0;
+}
+
+.lesson blockquote p {
+  margin: 0;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.45;
+  color: var(--green);
+}
+
+.lesson blockquote footer {
+  margin-top: 0.9rem;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-style: normal;
+  font-size: 0.98rem;
+  color: var(--ink);
+  text-align: right;
+}
+
+.stub-note {
+  color: var(--muted);
+}
+
+h1 {
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  line-height: 1.25;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.3rem 0;
+  text-wrap: pretty;
+}
+
+.site-footer a {
+  color: var(--green);
+}
+
+@media (max-width: 36rem) {
+  .brand-name {
+    font-size: 1.4rem;
+  }
+
+  .lesson {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .lesson blockquote {
+    text-align: center;
+  }
+
+  .lesson blockquote footer {
+    text-align: center;
+  }
+}
+
+.video {
+  position: relative;
+  width: 75%;
+  max-width: 30rem;
+  margin: 0 0 1.25rem;
+  aspect-ratio: 16 / 9;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.benefits p {
+  margin: 0 0 1rem;
+}
+
+.benefits ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.benefits li {
+  margin: 0.2rem 0;
+}
+
+.benefits-photo {
+  float: left;
+  width: 263px;
+  max-width: 100%;
+  height: auto;
+  margin: 0.15rem 1rem 0.5rem 0;
+}
+
+.benefits::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.benefits a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .benefits-photo {
+    float: none;
+    display: block;
+    margin: 0 0 1rem;
+  }
+}
+
+.lessons p {
+  margin: 0 0 0.85rem;
+}
+
+.lessons-invest {
+  font-size: 1.25rem;
+}
+
+.lessons h2 {
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  margin: 1.15rem 0 0.45rem;
+}
+
+.lessons-label {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.lessons-photo {
+  float: left;
+  width: 249px;
+  max-width: 46%;
+  height: auto;
+  margin: 0.2rem 1rem 0.75rem 0;
+}
+
+.lessons::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.lessons a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .lessons-photo {
+    float: none;
+    display: block;
+    max-width: 249px;
+    margin: 0 0 1rem;
+  }
+}
+
+.about p {
+  margin: 0 0 0.9rem;
+}
+
+.about-name {
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.about-headshot {
+  width: 130px;
+  height: auto;
+  display: block;
+  margin: 0.25rem 0 1rem;
+}
+
+.about-horse {
+  width: 195px;
+  height: auto;
+  display: block;
+  margin: 0.25rem auto 1rem;
+}
+
+.about blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+}
+
+.about blockquote p {
+  margin: 0 0 0.75rem;
+}
+
+.faq p {
+  margin: 0 0 0.9rem;
+}
+
+.faq h2 {
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  margin: 1.2rem 0 0.45rem;
+}
+
+.faq-portrait {
+  float: left;
+  width: 110px;
+  height: auto;
+  margin: 0.15rem 0.9rem 0.5rem 0;
+}
+
+.faq::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.faq a {
+  overflow-wrap: anywhere;
+}
+
+.book p {
+  margin: 0 0 0.9rem;
+}
+
+.book-cover {
+  float: left;
+  width: 250px;
+  max-width: 46%;
+  height: auto;
+  margin: 0.15rem 1rem 0.6rem 0;
+}
+
+.book-quote {
+  text-align: center;
+}
+
+.book-quote i {
+  font-size: 0.85rem;
+}
+
+.book ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.book li {
+  margin: 0.2rem 0;
+}
+
+.book-review {
+  margin-left: 2.5rem;
+}
+
+.book::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.book a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .book-cover {
+    float: none;
+    display: block;
+    max-width: 250px;
+    margin: 0 0 1rem;
+  }
+
+  .book-review {
+    margin-left: 0;
+  }
+}
+
+.contact p {
+  margin: 0 0 0.75rem;
+}
+
+.contact-intro {
+  text-align: center;
+}
+
+.contact-form {
+  margin-top: 1.25rem;
+}
+
+.contact-form fieldset {
+  margin: 0;
+  padding: 0.9rem 1rem 1.2rem;
+  border: 1px solid var(--line);
+}
+
+.contact-form legend {
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+
+.contact-form label {
+  display: block;
+  margin: 0.85rem 0 0.3rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.contact-form button {
+  margin-top: 1rem;
+  padding: 0.45rem 1rem;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.contact-wait {
+  margin-top: 0.8rem;
+}
+
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
