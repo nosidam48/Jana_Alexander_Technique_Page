@@ -146,7 +146,7 @@ main {
 }
 
 .welcome span {
-  display: block;
+  display: inline;
 }
 
 .lesson {

@@ -144,6 +144,9 @@ assert.match(aboutFooter, /Member, Associated Bodywork &amp; Massage Professiona
 const faq = readFileSync("_site/faq/index.html", "utf8");
 const faqText = faq.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const css = readFileSync("src/assets/site.css", "utf8");
+assert.match(css, /\.welcome\s*\{[^}]*font-size:\s*clamp\(2rem,\s*5vw,\s*2\.75rem\)/);
+assert.match(css, /\.welcome span\s*\{[^}]*display:\s*inline/);
+assert.doesNotMatch(css, /\.welcome span\s*\{[^}]*display:\s*block/);
 assert.match(css, /\.video\s*\{[^}]*width:\s*75%/);
 assert.match(faq, /class="video"/);
 assert.match(benefits, /class="video"/);
