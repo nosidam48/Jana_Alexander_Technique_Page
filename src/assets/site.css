@@ -133,18 +133,6 @@ main {
   text-align: left;
 }
 
-.abmp-seal {
-  flex: none;
-  line-height: 0;
-}
-
-.abmp-seal img {
-  width: calc(91px * 0.9);
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
 .welcome {
   margin: 0;
   flex: none;

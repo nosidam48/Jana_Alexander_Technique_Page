@@ -24,7 +24,7 @@ for (const item of expected) {
 
 assert.equal(statSync("src/assets/images/logo.jpg").size, 2790);
 assert.equal(statSync("src/assets/images/shannonalex.jpg").size, 16683);
-assert.equal(statSync("src/assets/images/abmp-member-logo.png").size, 3768);
+assert.equal(existsSync("src/assets/images/abmp-member-logo.png"), false);
 assert.equal(statSync("src/assets/images/benefits-lesson.jpg").size, 17067);
 assert.equal(statSync("src/assets/images/alexa_pic_1.jpg").size, 35107);
 assert.equal(statSync("src/assets/images/P1040683.JPG").size, 9215);
@@ -45,7 +45,8 @@ assert.match(text, /F\.M\. Alexander/);
 assert.match(text, /Port Angeles, WA 98363/);
 assert.match(home, /src="\/assets\/images\/shannonalex\.jpg"/);
 assert.match(home, /src="\/assets\/images\/logo\.jpg"/);
-assert.match(home, /class="page-title"[\s\S]*class="welcome"[\s\S]*class="abmp-seal" href="https:\/\/www\.abmp\.com\/" target="_blank" rel="noopener"/);
+assert.match(home, /class="page-title"[\s\S]*class="welcome"/);
+assert.doesNotMatch(home, /abmp-seal|abmp-member-logo/);
 const footer = home.slice(home.indexOf('<footer class="site-footer"'));
 assert.doesNotMatch(footer, /abmp-member-logo/);
 assert.match(footer, /Port Angeles, WA 98363/);
@@ -66,7 +67,7 @@ for (const route of routes) {
 
 assert.equal(statSync("_site/assets/images/logo.jpg").size, 2790);
 assert.equal(statSync("_site/assets/images/shannonalex.jpg").size, 16683);
-assert.equal(statSync("_site/assets/images/abmp-member-logo.png").size, 3768);
+assert.equal(existsSync("_site/assets/images/abmp-member-logo.png"), false);
 assert.equal(statSync("_site/assets/images/benefits-lesson.jpg").size, 17067);
 assert.equal(statSync("_site/assets/images/alexa_pic_1.jpg").size, 35107);
 assert.equal(statSync("_site/assets/images/P1040683.JPG").size, 9215);
@@ -260,11 +261,11 @@ for (const [path, html] of builtPages) {
   const mainStart = html.indexOf("<main");
   const mainEnd = html.indexOf('<footer class="site-footer"');
   const main = html.slice(mainStart, mainEnd);
-  assert.match(main, /class="page-title"[\s\S]*<h1[\s\S]*class="abmp-seal" href="https:\/\/www\.abmp\.com\/" target="_blank" rel="noopener"/);
-  assert.equal(main.match(/abmp-member-logo\.png/g).length, 1, `${path} should show the seal once`);
+  assert.match(main, /class="page-title"[\s\S]*<h1/);
+  assert.doesNotMatch(html, /abmp-seal|abmp-member-logo/);
   assert.match(css, /\.page-title\s*\{[^}]*display:\s*flex/);
   assert.match(css, /\.page-title\s*\{[^}]*justify-content:\s*space-between/);
-  assert.match(css, /\.abmp-seal img\s*\{[^}]*width:\s*calc\(91px \* 0\.9\)/);
+  assert.doesNotMatch(css, /\.abmp-seal/);
   assert.doesNotMatch(html.slice(mainEnd), /abmp-member-logo/);
   const anchors = html.match(/<a\b[^>]*>/g) || [];
   assert.ok(anchors.length > 0, `${path} has no links`);
